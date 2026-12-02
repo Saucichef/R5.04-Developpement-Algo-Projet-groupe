@@ -12,5 +12,8 @@ module.exports = {
   restoreMocks: true,
   testEnvironment: 'node',
   testMatch: ['**/?(*.)+(spec|test).js'],
-  roots: ['<rootDir>/src']
+  roots: ['<rootDir>/src'],
+  transform: {
+    '^.+\\.[jt]s$': 'babel-jest'
+  }
 };

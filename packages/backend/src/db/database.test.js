@@ -1,4 +1,4 @@
-const database = require('./database');
+const database = require('./database').default;
 const initDatabase = require('./migrations/init');
 
 const run = (db, query, values = []) =>

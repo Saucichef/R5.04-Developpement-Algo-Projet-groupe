@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const auth = require('./auth');
+const { auth } = require('./auth');
 
 const createResponse = () => {
   const res = {

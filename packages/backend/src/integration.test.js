@@ -1,7 +1,7 @@
 const request = require('supertest');
 
-const app = require('./app');
-const database = require('./db/database');
+const app = require('./app').default;
+const database = require('./db/database').default;
 
 let token;
 
