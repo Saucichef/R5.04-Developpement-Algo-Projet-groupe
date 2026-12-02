@@ -45,7 +45,7 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "globals": "^17.14.0",
     "prettier": "^3.9.6",
-    "typescript": "^7.0.2"
+    "typescript": "4.9.5"
   },
   "jest": {
     "collectCoverageFrom": [

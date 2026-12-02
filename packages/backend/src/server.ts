@@ -1,5 +1,5 @@
 import app from './app';
-const db = require('./db/database');
+import db from './db/database';
 
 const port = process.env.PORT || 3001;
 
@@ -45,4 +45,4 @@ if (require.main === module) {
   startServer();
 }
 
-module.exports = app;
+export default app;
