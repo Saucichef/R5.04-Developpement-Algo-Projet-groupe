@@ -1,8 +1,11 @@
-const db = require('../db/database');
+const db = require('../db/database').default;
 const productController = require('./productController');
 
 jest.mock('../db/database', () => ({
-  getDb: jest.fn()
+  __esModule: true,
+  default: {
+    getDb: jest.fn()
+  }
 }));
 
 const createResponse = () => {

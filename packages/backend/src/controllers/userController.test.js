@@ -1,11 +1,14 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-const db = require('../db/database');
+const db = require('../db/database').default;
 const userController = require('./userController');
 
 jest.mock('../db/database', () => ({
-  getDb: jest.fn()
+  __esModule: true,
+  default: {
+    getDb: jest.fn()
+  }
 }));
 
 const createResponse = () => {
