@@ -11,8 +11,8 @@
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "prepare": "husky",
-    "test": "npm run test --workspaces --if-present",
-    "test:coverage": "npm run test:coverage --workspaces --if-present"
+    "test": "npm run test --workspaces",
+    "test:coverage": "npm run test:coverage --workspaces"
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.72.1",
@@ -31,12 +31,12 @@
     "packages/frontend/**/*.{js,jsx,ts,tsx}": [
       "eslint --fix",
       "prettier --write",
-      "npm run test --workspace=frontend -- --findRelatedTests"
+      "npm run test --workspace=frontend -- --findRelatedTests --passWithNoTests"
     ],
     "packages/backend/**/*.{js,jsx,ts,tsx}": [
       "eslint --fix",
       "prettier --write",
-      "npm run test --workspace=backend -- --findRelatedTests"
+      "npm run test --workspace=backend -- --findRelatedTests --passWithNoTests"
     ],
     "**/*.{json,md}": [
       "prettier --write"
