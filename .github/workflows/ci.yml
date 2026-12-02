@@ -1,0 +1,20 @@
+name: CI
+on: [push]
+jobs:
+  lhci:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use Node.js 26.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26.x
+      - name: npm install, start
+        run: |
+          npm install
+          npm run start
+      - name: run Lighthouse CI
+        run: |
+          npm install -g @lhci/cli@0.16.x
+          lhci autorun
