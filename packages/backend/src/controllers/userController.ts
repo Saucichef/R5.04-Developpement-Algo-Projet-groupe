@@ -1,11 +1,12 @@
 import bcrypt from 'bcryptjs';
 import { Request, Response } from 'express';
-import db from '../db/database';
-import { User } from '../types/User';
 import jwt from 'jsonwebtoken';
 
+import db from '../db/database';
+import { User } from '../types/User';
+
 export const registerUser = (req: Request<User>, res: Response) => {
-  const { username, password, firstname, lastname } = req.body;
+  const { firstname, lastname, password, username } = req.body;
 
   const hashedPassword = bcrypt.hashSync(password, 8);
 
@@ -30,7 +31,7 @@ export const registerUser = (req: Request<User>, res: Response) => {
 };
 
 export const loginUser = (req: Request<User>, res: Response) => {
-  const { username, password } = req.body;
+  const { password, username } = req.body;
 
   const database = db.getDb();
 
@@ -47,10 +48,10 @@ export const loginUser = (req: Request<User>, res: Response) => {
       auth: true,
       token,
       user: {
-        id: user.id,
-        username: user.username,
         firstname: user.firstname,
-        lastname: user.lastname
+        id: user.id,
+        lastname: user.lastname,
+        username: user.username
       }
     });
   });
@@ -101,7 +102,7 @@ export const findSimilarUsernames = (_req: Request, res: Response) => {
 
         const distance = matrix[username1.length][username2.length];
         if (distance <= 2) {
-          similar.push({ user1: users[i].username, user2: users[j].username, distance });
+          similar.push({ distance, user1: users[i].username, user2: users[j].username });
         }
       }
     }

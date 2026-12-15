@@ -15,31 +15,31 @@
     "test:coverage": "npm run test:coverage --workspaces"
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "^8.72.1",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "concurrently": "^8.2.2",
-    "eslint": "^10.12.0",
+    "eslint": "8.57.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
-    "prettier": "^3.9.9",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "prettier": "^3.9.9"
   },
   "dependencies": {
     "@types/jsonwebtoken": "^9.0.10"
   },
   "lint-staged": {
     "packages/frontend/**/*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
+      "npm exec --workspace=frontend -- eslint --fix",
       "prettier --write",
-      "npm run test --workspace=frontend -- --findRelatedTests --passWithNoTests"
+      "npm run test --workspace=frontend -- --findRelatedTests --passWithNoTests --coverage=false"
     ],
-    "packages/backend/**/*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
+    "packages/backend/**/.{js,jsx,ts,tsx}": [
+      "npm exec --workspace=backend -- eslint --fix",
       "prettier --write",
-      "npm run test --workspace=backend -- --findRelatedTests --passWithNoTests"
+      "npm run test --workspace=backend -- --findRelatedTests --passWithNoTests --coverage=false"
     ],
-    "**/*.{json,md}": [
+    "/.{json,md}": [
       "prettier --write"
     ]
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
   }
 }

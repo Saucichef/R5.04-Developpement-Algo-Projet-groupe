@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 
 import App from './App';
@@ -68,7 +68,7 @@ test('updates authentication state when another tab changes storage', async () =
   expect(await screen.findByRole('heading', { name: 'Login' })).toBeInTheDocument();
 
   localStorage.setItem('token', 'external-token');
-  window.dispatchEvent(new Event('storage'));
+  act(() => window.dispatchEvent(new Event('storage')));
 
   expect(await screen.findByRole('button', { name: 'Logout' })).toBeInTheDocument();
 });

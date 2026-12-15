@@ -1,6 +1,12 @@
 module.exports = {
   clearMocks: true,
-  collectCoverageFrom: ['src/**/*.js', '!src/**/*.test.js', '!src/**/*.spec.js', '!src/server.js'],
+  collectCoverageFrom: [
+    'src/**/*.{js,ts}',
+    '!src/**/*.test.{js,ts}',
+    '!src/**/*.spec.{js,ts}',
+    '!src/server.{js,ts}',
+    '!src/types/**/*.ts'
+  ],
   coverageThreshold: {
     global: {
       branches: 60,

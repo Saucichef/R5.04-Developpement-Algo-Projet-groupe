@@ -51,10 +51,11 @@ test('Navigation displays user links and logs out', () => {
   const onLogout = jest.fn();
 
   render(
-    <MemoryRouter initialEntries={['/products']}>
+    <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }} initialEntries={['/products']}>
       <Navigation onLogout={onLogout} />
       <Routes>
         <Route path="/login" element={<p>Login destination</p>} />
+        <Route path="/products" element={null} />
       </Routes>
     </MemoryRouter>
   );

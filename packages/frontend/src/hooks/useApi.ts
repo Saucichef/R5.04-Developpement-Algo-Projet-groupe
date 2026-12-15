@@ -1,5 +1,5 @@
-import { useState, useCallback } from 'react';
 import axios from 'axios';
+import { useState, useCallback } from 'react';
 
 export const useApi = () => {
   const [loading, setLoading] = useState(false);
@@ -30,17 +30,17 @@ export const useApi = () => {
   }, []);
 
   const get = (url: string) => request({ method: 'GET', url });
-  const post = (url: string, data: any) => request({ method: 'POST', url, data });
-  const put = (url: string, data: any) => request({ method: 'PUT', url, data });
+  const post = (url: string, data: any) => request({ data, method: 'POST', url });
+  const put = (url: string, data: any) => request({ data, method: 'PUT', url });
   const del = (url: string) => request({ method: 'DELETE', url });
 
   return {
-    loading,
+    delete: del,
     error,
-    request,
     get,
+    loading,
     post,
     put,
-    delete: del
+    request
   };
 };

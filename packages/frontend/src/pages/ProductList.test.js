@@ -22,7 +22,7 @@ beforeEach(() => {
 
 test('loads products and renders the add-product link', async () => {
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
       <ProductList />
     </MemoryRouter>
   );
@@ -34,7 +34,7 @@ test('loads products and renders the add-product link', async () => {
 
 test('searches by product text and applies price and stock filters', async () => {
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
       <ProductList />
     </MemoryRouter>
   );
@@ -61,7 +61,7 @@ test('shows the empty state and displays a load error when the API rejects', asy
   getProducts.mockRejectedValue(new Error('network error'));
 
   render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
       <ProductList />
     </MemoryRouter>
   );

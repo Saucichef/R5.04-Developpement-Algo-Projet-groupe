@@ -16,11 +16,12 @@ jest.mock('../services/api', () => ({
 
 const renderWithDestination = (ui, path = '/') =>
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }} initialEntries={[path]}>
       {ui}
       <Routes>
         <Route path="/products" element={<p>Products destination</p>} />
         <Route path="/login" element={<p>Login destination</p>} />
+        <Route path="*" element={null} />
       </Routes>
     </MemoryRouter>
   );

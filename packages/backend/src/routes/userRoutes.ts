@@ -1,7 +1,7 @@
+const express = require('express');
+
 import { findSimilarUsernames, getAllUsers, loginUser, registerUser } from "../controllers/userController";
 import { auth } from "../middleware/auth";
-
-const express = require('express');
 const router = express.Router();
 
 router.post('/register', registerUser);
