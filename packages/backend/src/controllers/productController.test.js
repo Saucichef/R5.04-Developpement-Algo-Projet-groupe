@@ -23,28 +23,25 @@ beforeEach(() => {
 
 test('getAllProducts returns products with comparison data', async () => {
   const products = [
-    { id: 1, price: 20 },
-    { id: 2, price: 50 }
+    { avgPrice: 35, cheaperCount: 1, id: 1, price: 20 },
+    { avgPrice: 35, cheaperCount: 2, id: 2, price: 50 }
   ];
-  const get = jest.fn((query, values, callback) => {
-    callback(null, query.includes('COUNT') ? { total: 1 } : { avg: 35 });
-  });
+  const all = jest.fn((query, values, callback) => callback(null, products));
+  const get = jest.fn();
   db.getDb.mockReturnValue({
-    all: jest.fn((query, values, callback) => callback(null, products)),
+    all,
     get
   });
   const res = createResponse();
-  const response = new Promise((resolve) => res.json.mockImplementation(resolve));
 
   productController.getAllProducts({}, res);
-  await response;
 
-  expect(get).toHaveBeenCalledTimes(4);
+  expect(all).toHaveBeenCalledTimes(1);
+  expect(all.mock.calls[0][0]).toContain('COUNT(price) OVER');
+  expect(all.mock.calls[0][0]).toContain('AVG(price) OVER');
+  expect(get).not.toHaveBeenCalled();
   expect(res.json).toHaveBeenCalledWith({
-    data: [
-      { avgPrice: 35, cheaperCount: 1, id: 1, price: 20 },
-      { avgPrice: 35, cheaperCount: 1, id: 2, price: 50 }
-    ],
+    data: products,
     message: 'success'
   });
 });
@@ -59,23 +56,6 @@ test('getAllProducts returns an error when the initial query fails', async () =>
 
   expect(res.status).toHaveBeenCalledWith(400);
   expect(res.json).toHaveBeenCalledWith({ error: 'read failed' });
-});
-
-test('getAllProducts still returns products if detail queries fail', async () => {
-  const res = createResponse();
-  db.getDb.mockReturnValue({
-    all: jest.fn((query, values, callback) => callback(null, [{ id: 1, price: 20 }])),
-    get: jest.fn((query, values, callback) => callback(new Error('detail failed')))
-  });
-  const response = new Promise((resolve) => res.json.mockImplementation(resolve));
-
-  productController.getAllProducts({}, res);
-  await response;
-
-  expect(res.json).toHaveBeenCalledWith({
-    data: [{ id: 1, price: 20 }],
-    message: 'success'
-  });
 });
 
 test('createProduct inserts a product and handles database errors', () => {
