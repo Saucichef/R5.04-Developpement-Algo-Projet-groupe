@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: 26.x
       - name: Install dependencies
-        run: npm ci
+        run: npm i
       - name: Build backend
         run: npm run build --workspace=backend
       - name: Start application
