@@ -6,43 +6,25 @@ import { Product } from '../types/Product';
 export const getAllProducts = (_: Request, res: Response) => {
   const database = db.getDb();
 
-  database.all('SELECT * FROM products', [], async function (error: Error | null, products: Array<Product>) {
-    if (error) {
-      res.status(400).json({ error: error.message });
-      return;
-    }
+  database.all(
+    `SELECT products.*,
+      COUNT(price) OVER (ORDER BY price RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cheaperCount,
+      AVG(price) OVER () AS avgPrice
+    FROM products
+    ORDER BY id`,
+    [],
+    (error: Error | null, products: Array<Product>) => {
+      if (error) {
+        res.status(400).json({ error: error.message });
+        return;
+      }
 
-    const productsWithDetails: Array<Product> = [];
-
-    for (let i = 0; i < products.length; i++) {
-      const product = products[i];
-
-      await new Promise<void>((resolve) => {
-        database.get('SELECT COUNT(*) as total FROM products WHERE price <= ?', [product.price], (err, result: any) => {
-          if (!err) {
-            product.cheaperCount = result.total;
-          }
-          resolve();
-        });
+      res.json({
+        data: products,
+        message: 'success'
       });
-
-      await new Promise<void>((resolve) => {
-        database.get('SELECT AVG(price) as avg FROM products', [], (err, result: any) => {
-          if (!err) {
-            product.avgPrice = result.avg;
-          }
-          resolve();
-        });
-      });
-
-      productsWithDetails.push(product);
     }
-
-    res.json({
-      data: productsWithDetails,
-      message: 'success'
-    });
-  });
+  );
 };
 
 export const createProduct = (req, res) => {

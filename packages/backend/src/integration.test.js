@@ -19,7 +19,7 @@ test('registers, authenticates, and authorizes a user through API endpoints', as
     .send({
       firstname: 'Alice',
       lastname: 'Example',
-      password: 'password123',
+      password: 'Password123',
       username: 'admi'
     })
     .expect(201);
@@ -33,7 +33,7 @@ test('registers, authenticates, and authorizes a user through API endpoints', as
     .send({
       firstname: 'Alice',
       lastname: 'Example',
-      password: 'password123',
+      password: 'Password123',
       username: 'admi'
     })
     .expect(500, { error: 'Error creating user' });
@@ -41,7 +41,7 @@ test('registers, authenticates, and authorizes a user through API endpoints', as
 
   const login = await request(app)
     .post('/api/auth/login')
-    .send({ password: 'password123', username: 'admi' })
+    .send({ password: 'Password123', username: 'admi' })
     .expect(200);
 
   token = login.body.token;
@@ -117,10 +117,33 @@ test('rejects invalid credentials and reports unmatched routes', async () => {
   await request(app).get('/not-found').expect(404, { error: 'Not found' });
 });
 
+test('rejects invalid request data before database operations', async () => {
+  await request(app).post('/api/auth/register').send({ username: 'ab' }).expect(400);
+  await request(app).post('/api/auth/login').send({}).expect(400);
+
+  await request(app)
+    .post('/api/products')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ name: ' ', price: -1, stock: 1.5 })
+    .expect(400);
+
+  await request(app).get('/api/products/not-an-id').set('Authorization', `Bearer ${token}`).expect(400);
+
+  await request(app)
+    .patch('/api/products/1/stock')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ stock: -1 })
+    .expect(400);
+});
+
 test('forwards unexpected route errors to the application error handler', async () => {
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-  await request(app).post('/api/auth/register').send({ username: 'incomplete' }).expect(500, 'Something broke!');
+  await request(app)
+    .post('/api/auth/register')
+    .set('Content-Type', 'application/json')
+    .send('{invalid-json')
+    .expect(500, 'Something broke!');
 
   errorSpy.mockRestore();
 });
