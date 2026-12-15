@@ -1,3 +1,5 @@
+import { JWT_SECRET } from '../config/env';
+
 const jwt = require('jsonwebtoken');
 
 const { auth } = require('./auth');
@@ -10,8 +12,6 @@ const createResponse = () => {
   res.status.mockReturnValue(res);
   return res;
 };
-
-const secret = 'your-super-secret-key-that-should-not-be-hardcoded';
 
 test('rejects requests without a token', () => {
   const req = { headers: {} };
@@ -43,7 +43,7 @@ test('rejects malformed and invalid bearer tokens', () => {
 test('verifies bearer token, sets req.user, and calls next', () => {
   const req = {
     headers: {
-      authorization: `Bearer ${jwt.sign({ id: 12 }, secret)}`
+      authorization: `Bearer ${jwt.sign({ id: 12 }, JWT_SECRET)}`
     }
   };
   const res = createResponse();

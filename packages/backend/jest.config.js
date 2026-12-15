@@ -21,5 +21,6 @@ module.exports = {
   roots: ['<rootDir>/src'],
   transform: {
     '^.+\\.[jt]s$': 'babel-jest'
-  }
+  },
+  setupFiles: ['<rootDir>/src/config/jest.setup.js'],
 };

@@ -1,3 +1,5 @@
+import { JWT_SECRET } from '../config/env';
+
 const jwt = require('jsonwebtoken');
 
 export const auth = (req, res, next) => {
@@ -9,8 +11,8 @@ export const auth = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(
-        token.split(' ')[1],
-        'your-super-secret-key-that-should-not-be-hardcoded'
+      token.split(' ')[1],
+      JWT_SECRET
     );
 
     req.user = decoded;

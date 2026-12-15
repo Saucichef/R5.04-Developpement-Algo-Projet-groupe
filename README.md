@@ -161,3 +161,30 @@ Remember to make Prettier and ESLint work together!
 - [Husky Documentation](https://typicode.github.io/husky/)
 - [Lighthouse CI Documentation](https://github.com/GoogleChrome/lighthouse-ci)
 - [Tailwind CSS Documentation](https://tailwindcss.com/)
+
+
+## Environment variables
+
+The backend uses environment variables to securely manage JWT authentication.
+
+Before starting the application, create a local environment file:
+
+```powershell
+Copy-Item packages/backend/.env.example packages/backend/.env
+```
+
+Generate a secure JWT secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Add the generated secret to `packages/backend/.env`:
+
+```dotenv
+JWT_SECRET=your_generated_secret
+```
+
+The `.env` file is excluded from Git to prevent sensitive information from being exposed.
+
+Jest uses a dedicated test secret, allowing tests to run independently of the local environment configuration.

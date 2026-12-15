@@ -1,3 +1,5 @@
+import { JWT_SECRET } from '../config/env';
+
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
@@ -45,7 +47,7 @@ test('registerUser hashes the password and returns a signed token', () => {
   const payload = res.json.mock.calls[0][0];
   expect(res.status).toHaveBeenCalledWith(201);
   expect(payload.auth).toBe(true);
-  expect(jwt.verify(payload.token, 'your-super-secret-key-that-should-not-be-hardcoded')).toMatchObject({
+  expect(jwt.verify(payload.token, JWT_SECRET)).toMatchObject({
     id: 7
   });
 });
@@ -119,7 +121,7 @@ test('loginUser rejects an incorrect password and returns user data on success',
     lastname: 'Lovelace',
     username: 'ada'
   });
-  expect(jwt.verify(payload.token, 'your-super-secret-key-that-should-not-be-hardcoded')).toMatchObject({
+  expect(jwt.verify(payload.token, JWT_SECRET)).toMatchObject({
     id: 3
   });
 });

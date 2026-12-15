@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 
+import { JWT_SECRET } from '../config/env';
 import db from '../db/database';
 import { User } from '../types/User';
 
@@ -21,9 +22,11 @@ export const registerUser = (req: Request<User>, res: Response) => {
         return res.status(500).json({ error: 'Error creating user' });
       }
 
-      const token = jwt.sign({ id: this.lastID }, 'your-super-secret-key-that-should-not-be-hardcoded', {
-        expiresIn: 86400
-      });
+      const token = jwt.sign(
+        { id: this.lastID },
+        JWT_SECRET,
+        { expiresIn: 86400 }
+      );
 
       res.status(201).json({ auth: true, token });
     }
@@ -42,7 +45,11 @@ export const loginUser = (req: Request<User>, res: Response) => {
     const passwordIsValid = bcrypt.compareSync(password, user.password);
     if (!passwordIsValid) return res.status(401).json({ auth: false, token: null });
 
-    const token = jwt.sign({ id: user.id }, 'your-super-secret-key-that-should-not-be-hardcoded', { expiresIn: 86400 });
+    const token = jwt.sign(
+      { id: user.id },
+      JWT_SECRET,
+      { expiresIn: 86400 }
+    );
 
     res.status(200).json({
       auth: true,
