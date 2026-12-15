@@ -6,7 +6,8 @@
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "test": "jest --config jest.config.js --coverage --passWithNoTests --watchAll=false",
+    "test": "jest --config jest.config.js --watchAll=false",
+    "test:coverage": "jest --config jest.config.js --coverage --watchAll=false",
     "lint": "eslint \"src/**/*.ts\"",
     "format": "prettier --write \"src/**/*.ts\""
   },
