@@ -1,5 +1,12 @@
-node_modules
-coverage/
 .DS_Store
+
+# BUILD
 dist
+**/build
+
+# TESTS
+coverage
+
+# NPM
 package-lock.json
+node_modules
