@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
-import { Product } from '../types/Product';
+
 import db from '../db/database';
+import { Product } from '../types/Product';
 
 export const getAllProducts = (_: Request, res: Response) => {
   const database = db.getDb();
@@ -38,8 +39,8 @@ export const getAllProducts = (_: Request, res: Response) => {
     }
 
     res.json({
-      message: 'success',
-      data: productsWithDetails
+      data: productsWithDetails,
+      message: 'success'
     });
   });
 };
@@ -72,8 +73,8 @@ export const getProduct = (req, res) => {
       return;
     }
     res.json({
-      message: 'success',
-      data: result
+      data: result,
+      message: 'success'
     });
   });
 };

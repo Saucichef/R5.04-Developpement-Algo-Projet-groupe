@@ -8,7 +8,9 @@ import { useAuth } from './useAuth';
 
 jest.mock('axios');
 
-const wrapper = ({ children }) => <MemoryRouter>{children}</MemoryRouter>;
+const wrapper = ({ children }) => (
+  <MemoryRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>{children}</MemoryRouter>
+);
 
 beforeEach(() => {
   jest.clearAllMocks();

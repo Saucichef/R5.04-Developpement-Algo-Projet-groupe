@@ -1,15 +1,16 @@
 import React, { ErrorInfo } from 'react';
+
 import { DefaultProps } from '../types/DefaultProps';
 import { DefaultState } from '../types/DefaultState';
 
 class ErrorBoundary extends React.Component<DefaultProps, DefaultState> {
   constructor(props: DefaultProps) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { error: null, hasError: false };
   }
 
   static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error };
+    return { error, hasError: true };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -21,18 +22,18 @@ class ErrorBoundary extends React.Component<DefaultProps, DefaultState> {
       return (
         <div
           style={{
-            padding: '20px',
-            margin: '20px',
+            backgroundColor: '#ffebee',
             border: '1px solid #ff0000',
             borderRadius: '4px',
-            backgroundColor: '#ffebee'
+            margin: '20px',
+            padding: '20px'
           }}
         >
           <h2>Something went wrong!</h2>
           <pre
             style={{
-              whiteSpace: 'pre-wrap',
-              color: '#ff0000'
+              color: '#ff0000',
+              whiteSpace: 'pre-wrap'
             }}
           >
             {this.state.error && this.state.error.toString()}
@@ -40,12 +41,12 @@ class ErrorBoundary extends React.Component<DefaultProps, DefaultState> {
           <button
             onClick={() => window.location.reload()}
             style={{
-              padding: '8px 16px',
               backgroundColor: '#f44336',
-              color: 'white',
               border: 'none',
               borderRadius: '4px',
-              cursor: 'pointer'
+              color: 'white',
+              cursor: 'pointer',
+              padding: '8px 16px'
             }}
           >
             Reload Page
